@@ -1,6 +1,6 @@
 # exe-unity-framework
 
-Unity 6 · VContainer · UniTask · R3로 만든 씬 단위 게임 프레임워크. PC 디펜스 게임 project.exe 에서 프레임워크 프로그래밍을 맡아 만든 부분을 따로 떼어 냈다.
+Unity 6 · VContainer · UniTask · R3로 만든 씬 단위 게임 프레임워크. 소규모 게임용 프레임워크를 만들어 봤다. PC 디펜스 게임 project.exe 에서 프레임워크 프로그래밍을 맡아 만든 부분을 따로 떼어 냈다.
 
 **설계 이유와 구조 설명: [기술 노트 — project.exe](https://jungminna03.github.io/diary/2026-12-02-project-exe/)**
 

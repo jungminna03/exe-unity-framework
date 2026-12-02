@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 535" width="600" height="535" role="img" aria-labelledby="title">
+  <title id="title">스코프 구조: 앱 전체 스코프 RootLifetimeScope 가 씬마다 하나인 SceneScope 의 부모가 되고, SceneScope 가 CoreLoop 와 UI 스크립트에 주입한다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#3b2418" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; fill: #3b2418; text-anchor: middle; }
+    .b { font-weight: 700; }
+    .sub { font-size: 14px; fill: #6b5246; }
+    .start { text-anchor: start; }
+    .box { stroke: #3b2418; stroke-width: 3; }
+    .line { stroke: #3b2418; stroke-width: 3; fill: none; }
+  </style>
+
+  <!-- 앱 전체 스코프 -->
+  <rect class="box" x="21.5" y="21.5" width="557" height="100" fill="#f3d78a" />
+  <text class="b" x="300" y="52" font-size="17">RootLifetimeScope</text>
+  <text class="sub" x="300" y="76">앱 전체 · 씬이 바뀌어도 유지된다</text>
+  <text x="300" y="104" font-size="15">MetaGame · SceneLoader · LoadingScreen · 입력 액션</text>
+
+  <line class="line" x1="300" y1="123" x2="300" y2="160" marker-end="url(#arrow)" />
+  <text class="sub start" x="314" y="148">부모 (VContainerSettings)</text>
+
+  <!-- 씬 스코프 -->
+  <rect class="box" x="21.5" y="175.5" width="557" height="212" fill="#f2e5c4" />
+  <text class="b" x="300" y="206" font-size="17">SceneScope</text>
+  <text class="sub" x="300" y="230">씬마다 하나 · 씬이 내려가면 같이 정리된다</text>
+
+  <rect class="box" x="41.5" y="247.5" width="252" height="58" fill="#fff" />
+  <text class="b" x="167.5" y="272" font-size="15">ResourceManager</text>
+  <text class="sub" x="167.5" y="294">에셋 로드 · 캐시</text>
+
+  <rect class="box" x="306.5" y="247.5" width="252" height="58" fill="#fff" />
+  <text class="b" x="432.5" y="272" font-size="15">UIManager</text>
+  <text class="sub" x="432.5" y="294">씬 UI · 팝업 스택</text>
+
+  <rect class="box" x="41.5" y="315.5" width="252" height="58" fill="#fff" />
+  <text class="b" x="167.5" y="340" font-size="15">SoundManager</text>
+  <text class="sub" x="167.5" y="362">BGM 하나 · SFX 풀</text>
+
+  <rect class="box" x="306.5" y="315.5" width="252" height="58" fill="#fff" />
+  <text class="b" x="432.5" y="340" font-size="15">InputManager</text>
+  <text class="sub" x="432.5" y="362">입력 → R3 스트림</text>
+
+  <!-- 주입 -->
+  <line class="line" x1="167.5" y1="389" x2="167.5" y2="432" marker-end="url(#arrow)" />
+  <line class="line" x1="432.5" y1="389" x2="432.5" y2="432" marker-end="url(#arrow)" />
+  <text class="b" x="300" y="414" font-size="15">[Inject]</text>
+  <text class="sub" x="300" y="434">씬 것 + 앱 전체 것</text>
+
+  <rect class="box" x="41.5" y="447.5" width="252" height="66" fill="#f5dfc7" />
+  <text class="b" x="167.5" y="475" font-size="16">CoreLoop</text>
+  <text class="sub" x="167.5" y="498">TitleLoop · IngameLoop</text>
+
+  <rect class="box" x="306.5" y="447.5" width="252" height="66" fill="#f5dfc7" />
+  <text class="b" x="432.5" y="475" font-size="16">UI 스크립트</text>
+  <text class="sub" x="432.5" y="498">TitleSceneUI · ConfirmPopup</text>
+</svg>

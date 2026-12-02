@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" width="600" height="440" role="img" aria-labelledby="title">
+  <title id="title">씬 흐름: MetaGame 은 CoreLoop 를 상태로, CoreLoop 가 반환한 SceneResult 를 전이로 삼는다. Title 에서 Submit 이면 Ingame, Cancel 이면 게임 종료. Ingame 에서 Pause 후 팝업에서 예를 고르면 Title</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#3b2418" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; fill: #3b2418; text-anchor: middle; }
+    .b { font-weight: 700; }
+    .sub { font-size: 14px; fill: #6b5246; }
+    .start { text-anchor: start; }
+    .box { stroke: #3b2418; stroke-width: 3; }
+    .line { stroke: #3b2418; stroke-width: 3; fill: none; }
+  </style>
+
+  <!-- MetaGame: while + switch -->
+  <rect class="box" x="21.5" y="21.5" width="557" height="250" fill="#f2e5c4" />
+  <text class="b" x="300" y="52" font-size="17">MetaGame</text>
+  <text class="sub" x="300" y="76">상태 = CoreLoop · 전이 = CoreLoop가 반환한 SceneResult</text>
+
+  <rect class="box" x="51.5" y="106.5" width="170" height="130" fill="#f5dfc7" />
+  <text class="b" x="136.5" y="167" font-size="17">TitleLoop</text>
+  <text class="sub" x="136.5" y="191">Title 씬 · 시작</text>
+
+  <rect class="box" x="378.5" y="106.5" width="170" height="130" fill="#f5dfc7" />
+  <text class="b" x="463.5" y="167" font-size="17">IngameLoop</text>
+  <text class="sub" x="463.5" y="191">Ingame 씬</text>
+
+  <!-- Title → Ingame -->
+  <text class="sub" x="300" y="118">Submit (Enter)</text>
+  <text class="b" x="300" y="140" font-size="15">Ingame</text>
+  <line class="line" x1="224" y1="152" x2="362" y2="152" marker-end="url(#arrow)" />
+
+  <!-- Ingame → Title -->
+  <line class="line" x1="376" y1="192" x2="238" y2="192" marker-end="url(#arrow)" />
+  <text class="b" x="300" y="215" font-size="15">Title</text>
+  <text class="sub" x="300" y="236">Pause → 팝업 '예'</text>
+
+  <!-- Title → 종료 -->
+  <line class="line" x1="136.5" y1="238" x2="136.5" y2="318" marker-end="url(#arrow)" />
+  <text class="b start" x="152" y="301" font-size="15">Quit</text>
+  <text class="sub start" x="152" y="321">Cancel (Esc)</text>
+
+  <rect class="box" x="51.5" y="333.5" width="170" height="84" fill="#fff" />
+  <text class="b" x="136.5" y="369" font-size="16">게임 종료</text>
+  <text class="sub" x="136.5" y="393">Application.Quit</text>
+
+  <!-- 새 씬 -->
+  <rect class="box" x="300.5" y="333.5" width="278" height="84" fill="#fff" stroke-dasharray="8 6" />
+  <text class="b" x="439.5" y="360" font-size="15">새 씬 추가</text>
+  <text class="sub" x="439.5" y="383">SceneResult 값 하나 + switch 한 줄</text>
+  <text class="sub" x="439.5" y="404">+ CoreLoop 하나</text>
+</svg>

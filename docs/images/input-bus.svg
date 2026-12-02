@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 545" width="600" height="545" role="img" aria-labelledby="title">
+  <title id="title">입력 흐름: 입력 액션을 씬마다 있는 InputManager 가 Submit, Cancel, Pause 세 R3 스트림으로 바꾸고, TitleLoop, IngameLoop, ConfirmPopup 이 그대로 구독한다</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#3b2418" />
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif; fill: #3b2418; text-anchor: middle; }
+    .b { font-weight: 700; }
+    .sub { font-size: 14px; fill: #6b5246; }
+    .start { text-anchor: start; }
+    .box { stroke: #3b2418; stroke-width: 3; }
+    .line { stroke: #3b2418; stroke-width: 3; fill: none; }
+  </style>
+
+  <!-- 입력 액션 -->
+  <rect class="box" x="21.5" y="21.5" width="557" height="66" fill="#f2e5c4" />
+  <text class="b" x="300" y="49" font-size="16">입력 액션 · InputSystem_Actions</text>
+  <text class="sub" x="300" y="72">키 할당 · 앱 전체 스코프에 등록</text>
+
+  <line class="line" x1="300" y1="89" x2="300" y2="108" marker-end="url(#arrow)" />
+  <text class="sub start" x="314" y="111">씬마다 받아서</text>
+
+  <!-- InputManager -->
+  <rect class="box" x="21.5" y="123.5" width="557" height="140" fill="#f3d78a" />
+  <text class="b" x="300" y="152" font-size="17">InputManager</text>
+  <text class="sub" x="300" y="175">씬마다 하나 · 액션 하나 = R3 스트림 하나</text>
+
+  <rect class="box" x="41.5" y="189.5" width="163" height="58" fill="#fff" />
+  <text class="b" x="123" y="213" font-size="15">Submit</text>
+  <text class="sub" x="123" y="235">Enter · 패드 A</text>
+
+  <rect class="box" x="218.5" y="189.5" width="163" height="58" fill="#fff" />
+  <text class="b" x="300" y="213" font-size="15">Cancel</text>
+  <text class="sub" x="300" y="235">Esc · 패드 B</text>
+
+  <rect class="box" x="395.5" y="189.5" width="163" height="58" fill="#fff" />
+  <text class="b" x="477" y="213" font-size="15">Pause</text>
+  <text class="sub" x="477" y="235">Esc · 패드 Start</text>
+
+  <line class="line" x1="300" y1="265" x2="300" y2="290" marker-end="url(#arrow)" />
+  <text class="sub start" x="314" y="291">R3 그대로 구독</text>
+
+  <!-- 쓰는 쪽 -->
+  <rect class="box" x="21.5" y="305.5" width="175" height="86" fill="#f5dfc7" />
+  <text class="b" x="109" y="333" font-size="16">TitleLoop</text>
+  <text class="sub" x="109" y="356">Submit → Ingame</text>
+  <text class="sub" x="109" y="377">Cancel → Quit</text>
+
+  <rect class="box" x="212.5" y="305.5" width="175" height="86" fill="#f5dfc7" />
+  <text class="b" x="300" y="333" font-size="16">IngameLoop</text>
+  <text class="sub" x="300" y="356">Pause → 확인 팝업</text>
+  <text class="sub" x="300" y="377">'예' → Title</text>
+
+  <rect class="box" x="403.5" y="305.5" width="175" height="86" fill="#f5dfc7" />
+  <text class="b" x="491" y="333" font-size="16">ConfirmPopup</text>
+  <text class="sub" x="491" y="356">Submit · 예 버튼</text>
+  <text class="sub" x="491" y="377">Cancel · 아니오 버튼</text>
+
+  <!-- 보장 -->
+  <rect class="box" x="21.5" y="411.5" width="557" height="112" fill="#fff" />
+  <text class="b" x="300" y="438" font-size="16">프레임워크가 보장하는 것</text>
+  <text class="sub start" x="41" y="464">1  구독한 그 프레임의 입력은 버린다 — 키 한 번이 두 번 처리되지 않게</text>
+  <text class="sub start" x="41" y="486">2  씬이 내려가면 모든 스트림이 취소로 끝난다 — 남은 구독은 저절로 풀린다</text>
+  <text class="sub start" x="41" y="508">3  구독자 하나가 예외를 던져도 다른 구독자는 계속 받는다</text>
+</svg>
